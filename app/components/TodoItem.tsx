@@ -29,7 +29,6 @@ const TodoItem: React.FC<TodoItemProps> = ({
 
     const baseClasses = "flex items-center p-4 border-b transition-colors duration-300";
 
-    // Extract border color from container class or use theme directly
     const borderClass = theme === 'light'
         ? 'border-gray-200'
         : 'border-[#393A4B]';

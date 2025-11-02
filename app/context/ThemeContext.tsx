@@ -1,6 +1,3 @@
-// context/ThemeContext.tsx
-"use client";
-
 import React, { createContext, useState, useEffect, useContext } from 'react';
 
 type Theme = 'light' | 'dark';
@@ -12,11 +9,10 @@ interface ThemeContextType {
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
-export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+export const ThemeProvider: React.FC<{ children: React.Node }> = ({ children }) => {
     const [theme, setTheme] = useState<Theme>('light');
 
     useEffect(() => {
-        // Load theme from localStorage
         const storedTheme = localStorage.getItem('theme') as Theme;
         if (storedTheme) {
             setTheme(storedTheme);
@@ -24,7 +20,6 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     }, []);
 
     useEffect(() => {
-        // Apply theme class to the body
         const root = window.document.documentElement;
         root.classList.remove('light', 'dark');
         root.classList.add(theme);

@@ -4,7 +4,6 @@ import { ConvexClientProvider } from './ConvexClientProvider'
 import { ThemeProvider } from './context/ThemeContext'
 import './globals.css'
 
-// Initialize the Inter font
 const inter = Inter({
   subsets: ['latin'],
   display: 'swap',

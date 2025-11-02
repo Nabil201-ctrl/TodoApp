@@ -13,10 +13,8 @@ const Header = () => {
                     : 'bg-[url("/images/img.png")]'
                 }`}
         >
-            {/* Gradient overlay */}
             <div className="absolute inset-0 bg-gradient-to-r from-indigo-600/60 to-purple-600/60 mix-blend-multiply" />
 
-            {/* Header content */}
             <div className="relative max-w-xl mx-auto pt-16 px-6 md:px-0 flex justify-between items-center">
                 <h1 className="text-4xl font-bold tracking-[0.3em] text-white uppercase">
                     Todo

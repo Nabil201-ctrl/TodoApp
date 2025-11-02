@@ -14,7 +14,6 @@ export default function Home() {
   const [filter, setFilter] = useState<Filter>("All");
   const { theme } = useTheme();
 
-  // Convex hooks
   const todos = useQuery(api.todos.list as any) || [];
   const addTodo = useMutation(api.todos.create as any);
   const toggleTodo = useMutation(api.todos.toggle as any);
@@ -64,7 +63,6 @@ export default function Home() {
     }
   };
 
-  // Use direct conditional classes instead of mixing with dark: prefix
   const mainBackgroundClass = theme === 'light'
     ? 'min-h-screen bg-gray-100'
     : 'min-h-screen bg-[#171823]';
@@ -107,89 +105,85 @@ export default function Home() {
     <main className={`${mainBackgroundClass} transition-colors duration-500`}>
       <div className="relative">
         <Header />
-        <div className="absolute w-full top-40 left-0 flex justify-center px-6 md:px-0">
-          <div className="w-full max-w-xl">
-
-            {/* New Todo Input Form */}
-            <form
-              onSubmit={handleAddTodo}
-              className={`rounded-md shadow-xl mb-6 transition-colors duration-500 ${containerClass}`}
-            >
-              <div className="flex items-center p-4">
-                <div className={`w-6 h-6 rounded-full border mr-4 flex-shrink-0 flex items-center justify-center ${borderClass}`}>
-                  <Plus size={16} className={textMutedClass} />
-                </div>
-                <input
-                  type="text"
-                  placeholder="Create a new todo..."
-                  value={newTodoText}
-                  onChange={(e) => setNewTodoText(e.target.value)}
-                  className={`flex-grow text-lg focus:outline-none ${inputClass}`}
-                />
-              </div>
-            </form>
-
-            {/* Todo List Container */}
-            <div className={`rounded-md shadow-xl transition-colors duration-500 ${containerClass}`}>
-              <ul className={`divide-y ${dividerClass}`}>
-                {filteredTodos.map((todo: any) => (
-                  <TodoItem
-                    key={todo._id}
-                    todo={todo}
-                    onToggle={handleToggle}
-                    onDelete={handleDelete}
-                    draggableProps={{}}
-                    dragHandleProps={{}}
-                    itemContainerClass={containerClass}
-                  />
-                ))}
-              </ul>
-
-              {/* Footer Controls */}
-              <div className={`p-4 flex justify-between items-center text-sm transition-colors duration-500 ${textMutedClass}`}>
-                <span>{itemsLeft} items left</span>
-
-                {/* Desktop Filters */}
-                <div className="hidden md:flex space-x-4">
-                  {(["All", "Active", "Completed"] as Filter[]).map((f) => (
-                    <button
-                      key={f}
-                      onClick={() => setFilter(f)}
-                      className={filterButtonClass(f)}
+                <div className="absolute w-full top-40 left-0 flex justify-center px-6 md:px-0">
+                  <div className="w-full max-w-xl">
+        
+                    <form
+                      onSubmit={handleAddTodo}
+                      className={`rounded-md shadow-xl mb-6 transition-colors duration-500 ${containerClass}`}
                     >
-                      {f}
-                    </button>
-                  ))}
+                      <div className="flex items-center p-4">
+                        <div className={`w-6 h-6 rounded-full border mr-4 flex-shrink-0 flex items-center justify-center ${borderClass}`}>
+                          <Plus size={16} className={textMutedClass} />
+                        </div>
+                        <input
+                          type="text"
+                          placeholder="Create a new todo..."
+                          value={newTodoText}
+                          onChange={(e) => setNewTodoText(e.target.value)}
+                          className={`flex-grow text-lg focus:outline-none ${inputClass}`}
+                        />
+                      </div>
+                    </form>
+        
+                    <div className={`rounded-md shadow-xl transition-colors duration-500 ${containerClass}`}>
+                      <ul className={`divide-y ${dividerClass}`}>
+                        {filteredTodos.map((todo: any) => (
+                          <TodoItem
+                            key={todo._id}
+                            todo={todo}
+                            onToggle={handleToggle}
+                            onDelete={handleDelete}
+                            draggableProps={{}}
+                            dragHandleProps={{}}
+                            itemContainerClass={containerClass}
+                          />
+                        ))}
+                      </ul>
+        
+                      <div className={`p-4 flex justify-between items-center text-sm transition-colors duration-500 ${textMutedClass}`}>
+                        <span>{itemsLeft} items left</span>
+        
+                        <div className="hidden md:flex space-x-4">
+                          {(["All", "Active", "Completed"] as Filter[]).map((f) => (
+                            <button
+                              key={f}
+                              onClick={() => setFilter(f)}
+                              className={filterButtonClass(f)}
+                            >
+                              {f}
+                            </button>
+                          ))}
+                        </div>
+        
+                        <button
+                          onClick={handleClearCompleted}
+                          className={clearButtonClass}
+                        >
+                          Clear Completed
+                        </button>
+                      </div>
+                    </div>
+        
+                    <div className={`md:hidden mt-4 rounded-md shadow-xl transition-colors duration-500 p-4 flex justify-center space-x-4 ${containerClass}`}>
+                      {(["All", "Active", "Completed"] as Filter[]).map((f) => (
+                        <button
+                          key={f}
+                          onClick={() => setFilter(f)}
+                          className={filterButtonClass(f)}
+                        >
+                          {f}
+                        </button>
+                      ))}
+                    </div>
+        
+                    <p className={`text-center mt-12 text-sm transition-colors duration-500 ${textMutedClass}`}>
+                      Drag and drop to reorder list
+                    </p>
+                  </div>
                 </div>
-
-                <button
-                  onClick={handleClearCompleted}
-                  className={clearButtonClass}
-                >
-                  Clear Completed
-                </button>
               </div>
-            </div>
-
-            {/* Mobile Filters */}
-            <div className={`md:hidden mt-4 rounded-md shadow-xl transition-colors duration-500 p-4 flex justify-center space-x-4 ${containerClass}`}>
-              {(["All", "Active", "Completed"] as Filter[]).map((f) => (
-                <button
-                  key={f}
-                  onClick={() => setFilter(f)}
-                  className={filterButtonClass(f)}
-                >
-                  {f}
-                </button>
-              ))}
-            </div>
-
-            <p className={`text-center mt-12 text-sm transition-colors duration-500 ${textMutedClass}`}>
-              Drag and drop to reorder list
-            </p>
-          </div>
-        </div>
-      </div>
-    </main>
-  );
-}
+            </main>
+          );
+        }
+        

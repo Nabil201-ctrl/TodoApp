@@ -5,7 +5,6 @@ export default defineSchema({
     todos: defineTable({
         text: v.string(),
         completed: v.boolean(),
-        // Optional: add created time for better sorting
         created: v.number(),
     }),
 });
